@@ -9,6 +9,7 @@
   Turning "not found, not cited, not answered" into 78 evidence-backed, actionable checks
 </p>
 
+[![skills.sh](https://skills.sh/b/gtopia/seo-geo-aeo-audit-skill)](https://skills.sh/gtopia/seo-geo-aeo-audit-skill)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Agent Skills](https://img.shields.io/badge/Agent%20Skills-Standard-green)](https://agentskills.io)
 [![Python 3.9+](https://img.shields.io/badge/Python-3.9%2B-blue.svg)](https://www.python.org/)
@@ -54,7 +55,7 @@ What you get:
 **Option A: `skills` CLI (recommended)**
 
 ```bash
-npx skills add <your-repo-url> --skill seo-geo-aeo-audit-skill
+npx skills add https://github.com/gtopia/seo-geo-aeo-audit-skill --skill seo-geo-aeo-audit-skill
 ```
 
 **Option B: Copy into your skills directory**
@@ -180,4 +181,4 @@ Issues and PRs are welcome. Please read [CONTRIBUTING.md](CONTRIBUTING.md) first
 
 ## License
 
-[MIT](LICENSE) © 2026 Qiuchi
+[MIT](LICENSE) © 2026 Qiuchi(https://github.com/gtopia)

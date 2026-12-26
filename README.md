@@ -9,6 +9,7 @@
   把「搜不到、不被引用、答不出」拆成 78 条带证据、带修复动作的具体条目
 </p>
 
+[![skills.sh](https://skills.sh/b/gtopia/seo-geo-aeo-audit-skill)](https://skills.sh/gtopia/seo-geo-aeo-audit-skill)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Agent Skills](https://img.shields.io/badge/Agent%20Skills-Standard-green)](https://agentskills.io)
 [![Python 3.9+](https://img.shields.io/badge/Python-3.9%2B-blue.svg)](https://www.python.org/)
@@ -52,7 +53,7 @@
 **方式一：用 `skills` CLI 安装（推荐）**
 
 ```bash
-npx skills add <你的仓库地址> --skill seo-geo-aeo-audit-skill
+npx skills add https://github.com/gtopia/seo-geo-aeo-audit-skill --skill seo-geo-aeo-audit-skill
 ```
 
 **方式二：手动复制到技能目录**
@@ -180,4 +181,4 @@ python3 scripts/audit_site.py --url http://127.0.0.1:8766 --allow-private \
 
 ## 许可
 
-[MIT](LICENSE) © 2026 秋池
+[MIT](LICENSE) © 2026 秋池(https://github.com/gtopia)
