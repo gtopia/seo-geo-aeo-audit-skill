@@ -1,0 +1,64 @@
+name: CI
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Quality check
+        run: python3 scripts/quality_check.py
+
+      - name: Generate fixtures
+        run: python3 examples/make_fixtures.py --out /tmp/sga-fixtures http://127.0.0.1:8766
+
+      - name: Start local fixture servers
+        run: |
+          (cd /tmp/sga-fixtures/healthy-site && python3 -m http.server 8766 --bind 127.0.0.1) &
+          (cd /tmp/sga-fixtures/blocked-site && python3 -m http.server 8767 --bind 127.0.0.1) &
+          for i in $(seq 1 30); do
+            if curl -fsS http://127.0.0.1:8766/ >/dev/null && curl -fsS http://127.0.0.1:8767/ >/dev/null; then
+              exit 0
+            fi
+            sleep 0.2
+          done
+          echo "fixture servers failed to start" >&2
+          exit 1
+
+      - name: Run rule engine on fixtures
+        run: |
+          python3 scripts/audit_site.py --url http://127.0.0.1:8766 --allow-private \
+            --market both --keyword "企业建站" \
+            --output /tmp/healthy.json --markdown /tmp/healthy.md --ai-bundle /tmp/healthy-bundle.json
+          python3 scripts/audit_site.py --url http://127.0.0.1:8767 --allow-private \
+            --output /tmp/blocked.json --markdown /tmp/blocked.md
+          python3 scripts/audit_site.py --url http://127.0.0.1:8766 --allow-private \
+            --compare /tmp/blocked.json --output /tmp/recheck.json
+          python3 - <<'PY'
+          import json
+          for tag, path in (('healthy', '/tmp/healthy.json'), ('blocked', '/tmp/blocked.json'), ('recheck', '/tmp/recheck.json')):
+              r = json.load(open(path, encoding='utf-8'))
+              ids = [i['id'] for i in r['items']]
+              assert len(ids) == 78 and len(set(ids)) == 78, f"{tag}: expected 78 unique IDs"
+              assert r['rules_version'] == 'sga-1.0.0'
+          healthy = json.load(open('/tmp/healthy.json', encoding='utf-8'))
+          blocked = json.load(open('/tmp/blocked.json', encoding='utf-8'))
+          recheck = json.load(open('/tmp/recheck.json', encoding='utf-8'))
+          assert not healthy['summary']['p0_fail'], 'healthy site should have no P0 blockers'
+          assert 'SGA-CRAWL-03' in blocked['summary']['p0_fail'], 'blocked site should fail Tier1 crawler check'
+          assert 'SGA-GEO-01' in blocked['summary']['p0_fail'], 'blocked site should fail platform chain check'
+          assert len(recheck['diff']['fixed']) > 0, 'recheck diff should report fixed items'
+          assert len(json.load(open('/tmp/healthy-bundle.json', encoding='utf-8'))['ai_items']) > 0
+          print('fixture assertions passed')
+          PY
