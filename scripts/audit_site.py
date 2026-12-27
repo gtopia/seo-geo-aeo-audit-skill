@@ -992,9 +992,10 @@ def evaluate(ctx, reqs):
          effort="小")
     interactive = home["interactive"]
     has_interactive = any(k in interactive for k in ("file_input", "textarea", "canvas", "input", "select"))
+    cta_count = len(re.findall(r"(?:try\s+now|立即体验|开始使用|get\s+started)", home["text"], re.I))
     intent_evidence = (
         f"交互信号={interactive or '无'} · 表单={home['form_count']} · "
-        f"跳转式 CTA={len(re.findall(r'(?:try\\s+now|立即体验|开始使用|get\\s+started)', home['text'], re.I))} · "
+        f"跳转式 CTA={cta_count} · "
         f"正文 {wc} 字/词"
     )
     if has_interactive and wc >= 100:
