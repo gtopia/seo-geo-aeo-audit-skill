@@ -52,20 +52,72 @@ What you get:
 
 ### 1. Install as an Agent Skill
 
-**Option A: `skills` CLI (recommended)**
+Based on the open [Agent Skills](https://agentskills.io) protocol; runs in Claude Code, Codex, Cursor, Trae, WorkBuddy, Gemini CLI, Cline, OpenCode, and other compatible agents.
+
+**Option A: Ask your agent to install it (simplest, cross-runtime)**
+
+Open the agent you are using and send:
+
+```text
+Install this skill for me: https://github.com/gtopia/seo-geo-aeo-audit-skill
+```
+
+Or in Chinese (the exact phrase many agents recognize):
+
+```text
+帮我安装这个 skill：https://github.com/gtopia/seo-geo-aeo-audit-skill
+```
+
+The agent installs it into its own skills directory.
+
+**Option B: `skills` CLI (recommended, targets a specific agent)**
 
 ```bash
 npx skills add gtopia/seo-geo-aeo-audit-skill
 ```
 
-**Option B: Copy into your skills directory**
+By default it detects your current agent. To choose targets explicitly, pass `-a / --agent` (multiple values allowed, `*` for all; add `-g` for user-level and `-y` to skip prompts):
 
 ```bash
-# User-level (available globally)
+npx skills add gtopia/seo-geo-aeo-audit-skill -a claude-code
+npx skills add gtopia/seo-geo-aeo-audit-skill -a codex cursor
+npx skills add gtopia/seo-geo-aeo-audit-skill -a '*' -g -y
+```
+
+Common agent IDs and user-level skill paths:
+
+| Agent | `-a` value | User-level path |
+|---|---|---|
+| Claude Code | `claude-code` | `~/.claude/skills/` |
+| Codex | `codex` | `~/.agents/skills/` |
+| Cursor | `cursor` | `~/.agents/skills/` |
+| Gemini CLI | `gemini-cli` | `~/.agents/skills/` |
+| GitHub Copilot | `github-copilot` | `~/.agents/skills/` |
+| Cline | `cline` | `~/.agents/skills/` |
+| Windsurf | `windsurf` | `~/.agents/skills/` |
+| OpenCode | `opencode` | `~/.agents/skills/` |
+| OpenClaw | `openclaw` | `~/.openclaw/skills/` |
+| Trae (Global) | `trae` | `~/.trae/skills/` |
+| Trae CN | `trae-cn` | `~/.trae-cn/skills/` |
+| Lingma (Tongyi Lingma) | `lingma` | `~/.lingma/skills/` |
+| Qoder CN | `qoder-cn` | `~/.agents/skills/` |
+| Kimi Code CLI | `kimi-code-cli` | `~/.agents/skills/` |
+
+For Trae, distinguish the two editions: `-a trae` for Global and `-a trae-cn` for the China edition. Both use `.trae/skills/` at project level, while their user-level paths are `~/.trae/skills/` and `~/.trae-cn/skills/` respectively.
+
+See the [supported agents list](https://github.com/vercel-labs/skills/blob/main/docs/agents.md) for more; `--skill` is unnecessary for a single-skill repository.
+
+**Option C: Copy into your skills directory**
+
+```bash
+# Generic user-level (available globally)
 cp -R seo-geo-aeo-audit-skill ~/.agents/skills/
 
-# Project-level (shared with the team)
+# Generic project-level (shared with the team)
 cp -R seo-geo-aeo-audit-skill .agents/skills/
+
+# Claude Code user-level example
+cp -R seo-geo-aeo-audit-skill ~/.claude/skills/
 ```
 
 Then invoke `$seo-geo-aeo-audit-skill` explicitly, or use natural language:

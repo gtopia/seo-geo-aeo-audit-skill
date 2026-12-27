@@ -50,22 +50,68 @@
 
 ### 1. 安装为 Agent Skill
 
-**方式一：用 `skills` CLI 安装（推荐）**
+本 Skill 基于开放的 [Agent Skills](https://agentskills.io) 协议，可在 Claude Code、Codex、Cursor、Trae、WorkBuddy、Gemini CLI、Cline、OpenCode 等兼容 Agent 中运行。
+
+**方式一：直接让 Agent 安装（最省事，跨 runtime）**
+
+打开你正在用的 Agent，把下面这句发给它：
+
+```text
+帮我安装这个 skill：https://github.com/gtopia/seo-geo-aeo-audit-skill
+```
+
+Agent 会按自身技能目录约定完成安装。
+
+**方式二：用 `skills` CLI 安装（推荐，可精确指定 Agent）**
 
 ```bash
 npx skills add gtopia/seo-geo-aeo-audit-skill
 ```
 
-**方式二：手动复制到技能目录**
+默认自动识别当前 Agent；需要指定目标时加 `-a / --agent` 参数（可一次传多个，`*` 表示全部；配合 `-g` 装到用户级、`-y` 免交互）：
+
+```bash
+npx skills add gtopia/seo-geo-aeo-audit-skill -a claude-code
+npx skills add gtopia/seo-geo-aeo-audit-skill -a codex cursor
+npx skills add gtopia/seo-geo-aeo-audit-skill -a '*' -g -y
+```
+
+常用 Agent 的 `-a` 标识与用户级技能目录：
+
+| Agent | `-a` 参数 | 用户级技能目录 |
+|---|---|---|
+| Claude Code | `claude-code` | `~/.claude/skills/` |
+| Codex | `codex` | `~/.agents/skills/` |
+| Cursor | `cursor` | `~/.agents/skills/` |
+| Gemini CLI | `gemini-cli` | `~/.agents/skills/` |
+| GitHub Copilot | `github-copilot` | `~/.agents/skills/` |
+| Cline | `cline` | `~/.agents/skills/` |
+| Windsurf | `windsurf` | `~/.agents/skills/` |
+| OpenCode | `opencode` | `~/.agents/skills/` |
+| OpenClaw | `openclaw` | `~/.openclaw/skills/` |
+| Trae（国际版） | `trae` | `~/.trae/skills/` |
+| Trae CN（国内版） | `trae-cn` | `~/.trae-cn/skills/` |
+| 通义灵码 Lingma | `lingma` | `~/.lingma/skills/` |
+| Qoder CN | `qoder-cn` | `~/.agents/skills/` |
+| Kimi Code CLI | `kimi-code-cli` | `~/.agents/skills/` |
+
+Trae 用户注意区分版本：国际版用 `-a trae`，国内版用 `-a trae-cn`；两者的项目级技能目录都是 `.trae/skills/`，用户级目录则分别是 `~/.trae/skills/` 与 `~/.trae-cn/skills/`。
+
+更多 Agent 见 [skills CLI 支持列表](https://github.com/vercel-labs/skills/blob/main/docs/agents.md)；单 Skill 仓库无需再加 `--skill`。
+
+**方式三：手动复制到技能目录**
 
 把整个仓库目录复制到所用 Agent 运行时的技能目录：
 
 ```bash
-# 用户级技能（全局可用）
+# 通用用户级技能（全局可用）
 cp -R seo-geo-aeo-audit-skill ~/.agents/skills/
 
-# 或项目级技能（随仓库共享给团队）
+# 或通用项目级技能（随仓库共享给团队）
 cp -R seo-geo-aeo-audit-skill .agents/skills/
+
+# Claude Code 用户级示例
+cp -R seo-geo-aeo-audit-skill ~/.claude/skills/
 ```
 
 之后可显式调用 `$seo-geo-aeo-audit-skill`，或直接用自然语言触发：
