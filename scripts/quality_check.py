@@ -114,8 +114,8 @@ for rel, marker in (("README.md", "README_EN.md"), ("README_EN.md", "README.md")
         t = p.read_text(encoding="utf-8")
         report(OK if marker in t else BAD, f"{rel} 含语言切换链接")
         report(OK if "sga-1.0.0" in t or "78" in t else WARN, f"{rel} 说明检查项与规则版本")
-        repo_url = "https://github.com/gtopia/seo-geo-aeo-audit-skill"
-        report(OK if repo_url in t else BAD, f"{rel} 使用正式仓库地址")
+        report(OK if "npx skills add gtopia/seo-geo-aeo-audit-skill" in t else BAD,
+               f"{rel} 使用简写安装命令")
         report(OK if "https://skills.sh/b/gtopia/seo-geo-aeo-audit-skill" in t else BAD,
                f"{rel} 含 skills.sh 徽标")
 

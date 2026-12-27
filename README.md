@@ -53,7 +53,7 @@
 **方式一：用 `skills` CLI 安装（推荐）**
 
 ```bash
-npx skills add https://github.com/gtopia/seo-geo-aeo-audit-skill --skill seo-geo-aeo-audit-skill
+npx skills add gtopia/seo-geo-aeo-audit-skill
 ```
 
 **方式二：手动复制到技能目录**

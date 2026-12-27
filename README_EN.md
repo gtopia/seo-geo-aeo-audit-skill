@@ -55,7 +55,7 @@ What you get:
 **Option A: `skills` CLI (recommended)**
 
 ```bash
-npx skills add https://github.com/gtopia/seo-geo-aeo-audit-skill --skill seo-geo-aeo-audit-skill
+npx skills add gtopia/seo-geo-aeo-audit-skill
 ```
 
 **Option B: Copy into your skills directory**
